@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>IBAN • Hacer Çankaya</title>
-  <meta name="description" content="Hacer Çankaya için güvenli IBAN kopyalama ve QR ödeme sayfası." />
+  <meta name="description" content="Hacer Çankaya için IBAN kopyalama ve QR ile hızlı paylaşım sayfası." />
 
   <style>
     :root{
@@ -21,11 +21,12 @@
     body{
       margin:0;
       min-height:100vh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
       color:var(--text);
       background:
         radial-gradient(900px 500px at 15% 10%, rgba(80,140,255,.25), transparent 60%),
         radial-gradient(800px 500px at 85% 20%, rgba(255,120,180,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 95%, rgba(80,255,200,.12), transparent 60%),
         linear-gradient(180deg, var(--bg1), var(--bg2));
       display:flex;
       align-items:center;
@@ -33,6 +34,27 @@
       padding:28px 14px;
     }
     .wrap{width:min(960px, 100%);}
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg, rgba(80,140,255,.8), rgba(255,120,180,.65));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    h1{font-size:18px;margin:0;letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);font-size:13px}
+
     .card{
       background:var(--card);
       border:1px solid var(--stroke);
@@ -42,12 +64,13 @@
     }
     .grid{
       display:grid;
-      grid-template-columns: 1.3fr .7fr;
+      grid-template-columns: 1.25fr .75fr;
+      gap:0;
     }
     @media (max-width: 860px){
       .grid{grid-template-columns:1fr}
     }
-    .left, .right{padding:24px}
+    .left, .right{padding:22px}
     .left{
       border-right:1px solid var(--stroke);
     }
@@ -55,22 +78,22 @@
       .left{border-right:none;border-bottom:1px solid var(--stroke)}
     }
 
-    /* 🔥 DAŞŞAKLI İSİM ALANI */
-    .heroName{margin-bottom:18px}
+    /* 🔥 DAŞŞAKLI İSİM BLOĞU */
+    .heroName{margin:2px 0 14px}
     .badge{
       display:inline-block;
       padding:6px 10px;
       border-radius:999px;
       font-size:11px;
-      font-weight:700;
-      letter-spacing:.6px;
+      font-weight:750;
+      letter-spacing:.7px;
       background:linear-gradient(135deg, rgba(80,140,255,.9), rgba(255,120,180,.8));
       border:1px solid rgba(255,255,255,.25);
     }
     .heroName h2{
       margin:8px 0 4px;
-      font-size:28px;
-      font-weight:800;
+      font-size:26px;
+      font-weight:850;
       letter-spacing:.5px;
       background: linear-gradient(135deg, #ffffff, #cfd8ff);
       -webkit-background-clip:text;
@@ -84,144 +107,299 @@
       letter-spacing:.3px;
     }
 
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:14px;
+    }
     .ibanBox{
-      margin-top:14px;
-      padding:16px;
+      padding:16px 16px;
       border-radius:18px;
       border:1px solid rgba(255,255,255,.14);
       background:rgba(0,0,0,.18);
     }
-    .label{
-      font-size:12px;
-      color:var(--muted);
-      margin:0 0 8px;
-    }
+    .label{font-size:12px;color:var(--muted);margin:0 0 8px}
     .iban{
       font-size:20px;
+      line-height:1.3;
+      letter-spacing:.8px;
       font-weight:700;
-      letter-spacing:1px;
       word-break:break-word;
-      font-family: ui-monospace, Consolas, monospace;
     }
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
     .actions{
       display:flex;
       gap:10px;
       flex-wrap:wrap;
       margin-top:14px;
     }
-    button{
+    button, a.btn{
+      appearance:none;
       border:1px solid rgba(255,255,255,.14);
       background:rgba(255,255,255,.08);
       color:var(--text);
-      padding:12px 16px;
+      padding:12px 14px;
       border-radius:16px;
       cursor:pointer;
-      font-weight:700;
+      font-weight:650;
+      letter-spacing:.2px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:44px;
     }
+    button:hover, a.btn:hover{
+      background:rgba(255,255,255,.12);
+      border-color:rgba(255,255,255,.22);
+      transform: translateY(-1px);
+    }
+    button:active, a.btn:active{transform: translateY(0px) scale(.99);}
     .primary{
       background:linear-gradient(135deg, rgba(80,140,255,.85), rgba(255,120,180,.7));
+      border-color:rgba(255,255,255,.22);
+    }
+    .primary:hover{background:linear-gradient(135deg, rgba(80,140,255,.95), rgba(255,120,180,.82));}
+
+    /* WhatsApp buton hafif yeşil dokunuş */
+    .wa{
+      background:linear-gradient(135deg, rgba(34,197,94,.55), rgba(16,185,129,.45));
+      border-color:rgba(255,255,255,.20);
+    }
+    .wa:hover{
+      background:linear-gradient(135deg, rgba(34,197,94,.70), rgba(16,185,129,.60));
     }
 
+    .hint{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
     .qrWrap{
       display:flex;
       flex-direction:column;
+      gap:12px;
       align-items:center;
       justify-content:center;
-      gap:12px;
+      text-align:center;
       height:100%;
     }
     .qr{
       width:210px;
       height:210px;
-      background:#fff;
+      background:white;
       border-radius:18px;
       padding:10px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
     }
     .small{
-      font-size:12px;
       color:var(--muted);
-      text-align:center;
+      font-size:12px;
+      margin:0;
     }
-
     .toast{
       position:fixed;
-      bottom:18px;
       left:50%;
+      bottom:18px;
       transform:translateX(-50%);
-      background:#111;
-      color:#fff;
-      padding:10px 16px;
+      background:rgba(10,10,14,.75);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text);
+      padding:10px 14px;
       border-radius:999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45);
       opacity:0;
-      transition:.2s;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      font-size:13px;
+      backdrop-filter: blur(10px);
     }
-    .toast.show{opacity:1}
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-4px);}
+    .footer{
+      margin-top:14px;
+      color:rgba(255,255,255,.55);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .footLink{
+      color:rgba(255,255,255,.70);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,255,255,.25);
+    }
+    .footLink:hover{color:rgba(255,255,255,.9);}
   </style>
 </head>
-
 <body>
-<div class="wrap">
-  <div class="card">
-    <div class="grid">
-
-      <div class="left">
-        <div class="heroName">
-          <span class="badge">ALICI</span>
-          <h2>Hacer Çankaya</h2>
-          <p>TL IBAN • Güvenli Ödeme</p>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>IBAN Kopyala</h1>
+          <p class="sub">Tek tıkla kopyala • QR ile hızlı paylaş</p>
         </div>
+      </div>
+    </div>
 
-        <div class="ibanBox">
-          <p class="label">IBAN</p>
-          <div id="ibanPretty" class="iban">
-            TR64 0011 1000 0000 0128 2205 52
+    <div class="card">
+      <div class="grid">
+        <div class="left">
+
+          <!-- 🔥 İSİM BLOĞU -->
+          <div class="heroName">
+            <span class="badge">ALICI</span>
+            <h2>Hacer Çankaya</h2>
+            <p>TL IBAN • Güvenli Ödeme</p>
+          </div>
+
+          <div class="pill">✅ Güvenli kopyalama • 📱 Mobil uyumlu</div>
+
+          <div class="ibanBox">
+            <p class="label">IBAN</p>
+            <div id="ibanPretty" class="iban mono">TR64 0011 1000 0000 0128 2205 52</div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="copyBtn" type="button">📋 Kopyala</button>
+            <button id="copyPlainBtn" type="button">🧾 Boşluksuz Kopyala</button>
+            <a class="btn" id="shareBtn" href="#" role="button">🔗 Paylaş</a>
+            <a class="btn wa" id="waBtn" href="#" role="button">💬 WhatsApp’tan Gönder</a>
+          </div>
+
+          <div class="hint">
+            Not: Bazı bankalar boşluksuz ister. “Boşluksuz Kopyala” onu yapar.
           </div>
         </div>
 
-        <div class="actions">
-          <button class="primary" onclick="copyPretty()">📋 Kopyala</button>
-          <button onclick="copyPlain()">🧾 Boşluksuz</button>
+        <div class="right">
+          <div class="qrWrap">
+            <div class="qr" id="qr"></div>
+            <p class="small">Kamerayla okut • IBAN kopyalama için</p>
+            <p class="small mono" id="ibanPlain">TR640011100000000128220552</p>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="right">
-        <div class="qrWrap">
-          <div class="qr" id="qr"></div>
-          <p class="small">QR ile hızlı kopyalama</p>
-          <p class="small">TR640011100000000128220552</p>
-        </div>
+    <div class="footer">
+      <div>© <span id="year"></span> • IBAN Sayfası</div>
+      <div>
+        <a class="footLink" href="#" id="openBankingHint">Banka uygulamasında yapıştır</a>
       </div>
-
     </div>
   </div>
-</div>
 
-<div class="toast" id="toast">Kopyalandı ✅</div>
+  <div class="toast" id="toast">Kopyalandı ✅</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-const pretty = "TR64 0011 1000 0000 0128 2205 52";
-const plain  = "TR640011100000000128220552";
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // === DATA ===
+    const receiverName = "Hacer Çankaya";
+    const ibanPretty = "TR64 0011 1000 0000 0128 2205 52";
+    const ibanPlain  = "TR640011100000000128220552";
 
-new QRCode(document.getElementById("qr"), {
-  text: plain,
-  width:190,
-  height:190
-});
+    // Render
+    document.getElementById("ibanPretty").textContent = ibanPretty;
+    document.getElementById("ibanPlain").textContent  = ibanPlain;
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-function showToast(){
-  const t=document.getElementById("toast");
-  t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"),1500);
-}
-function copyPretty(){
-  navigator.clipboard.writeText(pretty);
-  showToast();
-}
-function copyPlain(){
-  navigator.clipboard.writeText(plain);
-  showToast();
-}
-</script>
+    // QR (plain IBAN)
+    new QRCode(document.getElementById("qr"), {
+      text: ibanPlain,
+      width: 190,
+      height: 190,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    // Toast
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=> toast.classList.remove("show"), 1500);
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try{
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        }catch(err){
+          document.body.removeChild(ta);
+          return false;
+        }
+      }
+    }
+
+    // Buttons
+    document.getElementById("copyBtn").addEventListener("click", async ()=>{
+      const ok = await copyText(ibanPretty);
+      showToast(ok ? "IBAN kopyalandı ✅" : "Kopyalanamadı ❌");
+    });
+
+    document.getElementById("copyPlainBtn").addEventListener("click", async ()=>{
+      const ok = await copyText(ibanPlain);
+      showToast(ok ? "Boşluksuz kopyalandı ✅" : "Kopyalanamadı ❌");
+    });
+
+    // Share
+    document.getElementById("shareBtn").addEventListener("click", async (e)=>{
+      e.preventDefault();
+      const shareData = {
+        title: "IBAN",
+        text: receiverName + " | IBAN: " + ibanPretty,
+        url: location.href
+      };
+      if (navigator.share){
+        try{ await navigator.share(shareData); }catch(_){}
+      }else{
+        const ok = await copyText(receiverName + " | IBAN: " + ibanPretty + " | " + location.href);
+        showToast(ok ? "Paylaşım metni kopyalandı ✅" : "Paylaşılamadı ❌");
+      }
+    });
+
+    // WhatsApp
+    document.getElementById("waBtn").addEventListener("click", (e)=>{
+      e.preventDefault();
+      const msg =
+        "Merhaba%20%F0%9F%91%8B%0A%0A" +
+        "Al%C4%B1c%C4%B1:%20" + encodeURIComponent(receiverName) + "%0A" +
+        "IBAN:%20" + encodeURIComponent(ibanPretty) + "%0A%0A" +
+        "Bu%20sayfa:%20" + encodeURIComponent(location.href);
+      // wa.me works on mobile + desktop (opens WhatsApp Web)
+      window.open("https://wa.me/?text=" + msg, "_blank", "noopener,noreferrer");
+    });
+
+    // Small UX link
+    document.getElementById("openBankingHint").addEventListener("click", (e)=>{
+      e.preventDefault();
+      showToast("IBAN’ı kopyala → banka uygulamasına yapıştır 💸");
+    });
+  </script>
 </body>
 </html>
